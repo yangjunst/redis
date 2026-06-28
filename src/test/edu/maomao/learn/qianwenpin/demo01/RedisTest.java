@@ -1,4 +1,4 @@
-package edu.maomao.learn.qianwenpin.demo1;
+package edu.maomao.learn.qianwenpin.demo01;
 
 import com.alibaba.fastjson.JSON;
 import org.junit.jupiter.api.Test;
@@ -17,6 +17,8 @@ public class RedisTest {
 
     @Autowired
     private RedisTemplate<String,User> redisTemplate;
+    @Autowired
+    private RedisTemplate<String,String> redis;
 
     @Test
     public void testSet() {
@@ -32,5 +34,12 @@ public class RedisTest {
         User o = redisTemplate.opsForValue().get("user-1");
         System.out.printf(o.toString());
 
+    }
+
+    @Test
+    public void testInsert() {
+        for (int i = 0; i < 10000; i++) {
+            redis.opsForValue().set("key"+i,String.valueOf(i));
+        }
     }
 }

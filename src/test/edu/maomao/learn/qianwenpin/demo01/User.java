@@ -1,4 +1,4 @@
-package edu.maomao.learn.qianwenpin.demo1;
+package edu.maomao.learn.qianwenpin.demo01;
 
 /**
  * @description:

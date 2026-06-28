@@ -1,7 +1,8 @@
-package edu.maomao.learn.qianwenpin.demo2;
+package edu.maomao.learn.qianwenpin.demo02;
 
 import org.springframework.boot.test.context.SpringBootTest;
 import redis.clients.jedis.Jedis;
+import redis.clients.jedis.params.SetParams;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -32,7 +33,7 @@ public class RedisWithReentrantLock {
         String value = "myValue";
 
         // 使用 SET 命令的 NX 和 EX 选项
-        return jedis.set(key, value, "NX", "EX", 20) != null;
+        return jedis.set(key, value, SetParams.setParams().nx().ex(20)) != null;
     }
 
     private void _unlock(String key) {

@@ -1,4 +1,4 @@
-package edu.maomao.learn.qianwenpin.demo3;
+package edu.maomao.learn.qianwenpin.demo03;
 
 
 import com.alibaba.fastjson.JSON;

@@ -4,6 +4,7 @@ import redis.clients.jedis.Jedis;
 import redis.clients.jedis.Pipeline;
 import redis.clients.jedis.Response;
 
+
 /**
  * @description:
  * @auther: 雪域青竹
@@ -17,10 +18,13 @@ public class SimpleRateLimiter {
         this.jedis = jedis;
     }
 
+
     public boolean isActionAllowed(String userId,String actionKey,int period,int maxCount){
         String key=String.format("hits:%s:%s",userId,actionKey);
         long nowTs = System.currentTimeMillis();
+        System.out.println(nowTs);
 
+        // TODO Pipeline实际功能与效果
         Pipeline pipe = jedis.pipelined();
         pipe.multi();
         pipe.zadd(key,nowTs,""+nowTs);
@@ -29,11 +33,12 @@ public class SimpleRateLimiter {
         pipe.expire(key,period+1);
         pipe.exec();
         pipe.close();
+        System.out.println(count.get());
         return count.get()<=maxCount;
     }
+    public static void main(String[] args) throws Exception{
 
-    public static void main(String[] args) {
-        Jedis jedis = new Jedis("localhost");
+        Jedis jedis = new Jedis();
         SimpleRateLimiter limiter = new SimpleRateLimiter(jedis);
         for (int i = 0; i < 20; i++) {
             System.out.println(limiter.isActionAllowed("laoqian", "replay", 60, 5));
